@@ -200,3 +200,20 @@ export function ChefHatIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function PlayIcon(props: IconProps) {
+  return (
+    <svg {...BASE_SVG_PROPS} {...props} fill="currentColor">
+      <polygon points="5 3 19 12 5 21 5 3" stroke="none" />
+    </svg>
+  );
+}
+
+export function VideoIcon(props: IconProps) {
+  return (
+    <svg {...BASE_SVG_PROPS} {...props}>
+      <polygon points="23 7 16 12 23 17 23 7" />
+      <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+    </svg>
+  );
+}

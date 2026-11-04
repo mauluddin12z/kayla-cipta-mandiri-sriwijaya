@@ -5,7 +5,8 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ACTIVITIES, SITE } from "@/lib/constants";
 import { SiteHeader, SiteFooter } from "@/components";
-import { CalendarIcon, ArrowRightIcon } from "@/components/icons";
+import { CalendarIcon, ArrowRightIcon, VideoIcon } from "@/components/icons";
+import { VideoEmbed } from "@/components/VideoEmbed";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,13 +24,15 @@ export async function generateMetadata({
     };
   }
 
+  const imageUrl = activity.image || (activity.video?.type === "youtube" && activity.video?.videoId ? `https://img.youtube.com/vi/${activity.video.videoId}/hqdefault.jpg` : "/activities/workshop.jpg");
+
   return {
     title: `${activity.title} - ${SITE.fullName}`,
     description: activity.excerpt,
     openGraph: {
       title: activity.title,
       description: activity.excerpt,
-      images: [{ url: activity.image }],
+      images: [{ url: imageUrl }],
     },
   };
 }
@@ -135,17 +138,41 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
             {activity.title}
           </h1>
 
-          {/* Featured Image */}
-          <div className="relative w-full aspect-16/10 sm:aspect-video rounded-2xl overflow-hidden shadow-md bg-brand-subtle">
-            <Image
-              src={activity.image}
-              alt={activity.title}
-              fill
-              priority
-              className="object-cover object-center"
-              sizes="(max-width: 1024px) 100vw, 896px"
-            />
-          </div>
+          {/* Media Section: EITHER Video OR Image (not both) */}
+          {activity.mediaType === "video" && activity.video ? (
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-lg bg-brand-blue text-white flex items-center justify-center">
+                  <VideoIcon className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 className="m-0 text-base font-extrabold text-brand-navy">
+                    {activity.video.type === "tiktok"
+                      ? "Video Dokumentasi (TikTok)"
+                      : "Video Dokumentasi (YouTube)"}
+                  </h2>
+                  <p className="m-0 text-xs text-brand-muted">
+                    Saksikan dokumentasi langsung melalui tayangan video di bawah ini
+                  </p>
+                </div>
+              </div>
+
+              <div className="pt-2">
+                <VideoEmbed video={activity.video} />
+              </div>
+            </div>
+          ) : activity.image ? (
+            <div className="relative w-full aspect-16/10 sm:aspect-video rounded-2xl overflow-hidden shadow-md bg-brand-subtle">
+              <Image
+                src={activity.image}
+                alt={activity.title}
+                fill
+                priority
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 896px"
+              />
+            </div>
+          ) : null}
 
           {/* Article Body Content */}
           <div className="flex flex-col gap-5 pt-4 text-base sm:text-lg leading-relaxed text-brand-navy/90 font-medium">
@@ -205,28 +232,35 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {otherActivities.map((item) => (
-              <article
-                key={item.id}
-                className="group bg-white rounded-[22px] overflow-hidden flex flex-col shadow-sm hover:shadow-md border border-brand-border transition-all duration-300"
-              >
-                <Link
-                  href={`/kegiatan/${item.slug}`}
-                  className="relative w-full aspect-16/10 bg-brand-subtle overflow-hidden block"
+            {otherActivities.map((item) => {
+              const otherThumbnail =
+                item.image ||
+                (item.video?.type === "youtube" && item.video?.videoId
+                  ? `https://img.youtube.com/vi/${item.video.videoId}/hqdefault.jpg`
+                  : "/activities/workshop.jpg");
+
+              return (
+                <article
+                  key={item.id}
+                  className="group bg-white rounded-[22px] overflow-hidden flex flex-col shadow-sm hover:shadow-md border border-brand-border transition-all duration-300"
                 >
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  <div className="absolute top-3 left-3 z-10">
-                    <span className="inline-block bg-brand-navy/90 backdrop-blur-sm text-brand-yellow font-extrabold text-[11px] px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                      {item.category}
-                    </span>
-                  </div>
-                </Link>
+                  <Link
+                    href={`/kegiatan/${item.slug}`}
+                    className="relative w-full aspect-16/10 bg-brand-subtle overflow-hidden block"
+                  >
+                    <Image
+                      src={otherThumbnail}
+                      alt={item.title}
+                      fill
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                    <div className="absolute top-3 left-3 z-10">
+                      <span className="inline-block bg-brand-navy/90 backdrop-blur-sm text-brand-yellow font-extrabold text-[11px] px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
+                        {item.category}
+                      </span>
+                    </div>
+                  </Link>
 
                 <div className="p-5 flex flex-col justify-between flex-1 gap-3">
                   <div className="flex flex-col gap-2">
@@ -258,7 +292,8 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
                   </div>
                 </div>
               </article>
-            ))}
+            );
+          })}
           </div>
         </div>
       </article>

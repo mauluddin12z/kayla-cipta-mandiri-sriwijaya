@@ -117,7 +117,27 @@ export const HEIGHT_REQUIREMENTS = [
   { label: "Perempuan", value: "150 cm", variant: "yellow" as const },
 ] as const;
 
-export const ACTIVITIES = [
+export type ActivityVideo = {
+  type: "youtube" | "tiktok";
+  url: string;
+  videoId?: string;
+};
+
+export interface Activity {
+  id: string;
+  slug: string;
+  category: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  variant?: "featured" | "default";
+  mediaType: "image" | "video";
+  image?: string;
+  video?: ActivityVideo;
+  content: readonly string[];
+}
+
+export const ACTIVITIES: readonly Activity[] = [
   {
     id: "act-1",
     slug: "workshop-pengembangan-model-pembelajaran-industri",
@@ -126,20 +146,41 @@ export const ACTIVITIES = [
     excerpt:
       "Workshop mengenai 'Pengembangan Model Pembelajaran Berstandar Dunia Industri' untuk para instruktur LPK dengan pembicara Dr. (Cand) Hadi Sutrisno, S.E., M.M., CHA.",
     date: "28 Oktober 2026",
+    variant: "featured",
+    mediaType: "image",
     image: "/activities/workshop.jpg",
-    variant: "featured" as const,
     content: ["LPK-LN Kayla Cipta Mandiri Sriwijaya menyelenggarakan workshop intensif bertajuk 'Pengembangan Model Pembelajaran Berstandar Dunia Industri' yang diikuti oleh seluruh jajaran instruktur dan pengajar lembaga. Kegiatan ini bertujuan untuk meningkatkan kualitas pembelajaran serta menyelaraskan pelaksanaan pelatihan dengan kebutuhan industri dan standar kompetensi internasional.", "Workshop ini menghadirkan Dr. (Cand) Hadi Sutrisno, S.E., M.M., CHA, seorang praktisi perhotelan dan pakar pengembangan sumber daya manusia, sebagai narasumber utama. Dalam pemaparannya, beliau menjelaskan materi dan kurikulum pelatihan berbasis standar ASEAN serta standar internasional yang relevan dengan kebutuhan industri, khususnya di bidang perhotelan dan hospitality. Pembahasan mencakup penyelarasan kompetensi, standar pelayanan, serta penerapan pembelajaran vokasi yang berorientasi pada kebutuhan dunia kerja global.", "Materi workshop juga menekankan pentingnya penguatan kompetensi praktis hospitality, penerapan standar kebersihan dan sanitasi, komunikasi lintas budaya, serta pembentukan etos kerja profesional. Para instruktur didorong untuk memahami dan mengimplementasikan standar kompetensi tersebut ke dalam proses pembelajaran agar peserta pelatihan memiliki keterampilan, sikap, dan profesionalisme yang sesuai dengan tuntutan industri.", "Selain penyampaian materi, kegiatan ini menjadi wadah diskusi internal bagi jajaran instruktur dan pengajar LPK-LN Kayla Cipta Mandiri Sriwijaya untuk mengevaluasi pelaksanaan pelatihan, membahas pengembangan kurikulum, serta mengidentifikasi kebutuhan dan tantangan lembaga dalam meningkatkan mutu pendidikan vokasi. Melalui diskusi ini, diharapkan tercipta kesamaan persepsi dan komitmen bersama dalam mengembangkan sistem pembelajaran yang lebih efektif, terarah, dan berstandar internasional.", "Melalui workshop ini, LPK-LN Kayla Cipta Mandiri Sriwijaya berkomitmen untuk terus meningkatkan kualitas instruktur, memperkuat penerapan kurikulum berstandar ASEAN dan internasional, serta mengembangkan program pelatihan yang sesuai dengan kebutuhan industri. Dengan demikian, lembaga diharapkan mampu mencetak calon tenaga kerja yang kompeten, disiplin, adaptif, dan siap bersaing di pasar kerja global."]
   },
   {
     id: "act-2",
+    slug: "video-dokumentasi-workshop-pengembangan-model-pembelajaran-industri",
+    category: "Kegiatan",
+    title: "Video dokumentasi Workshop oleh Dr. (Cand) Hadi Sutrisno, S.E., M.M., CHA",
+    excerpt:
+      "Video dokumentasi Workshop mengenai 'Pengembangan Model Pembelajaran Berstandar Dunia Industri' untuk para instruktur LPK dengan pembicara Dr. (Cand) Hadi Sutrisno, S.E., M.M., CHA.",
+    date: "28 Oktober 2026",
+    variant: "featured",
+    mediaType: "video",
+    video: {
+      type: "tiktok",
+      url: "https://www.tiktok.com/@zulfikritvchannel/video/7702404293399219476",
+      videoId: "7702404293399219476",
+    },
+    // Optional fallback image for card thumbnail / SEO preview
+    image: "/activities/workshop.jpg",
+    content: ["LPK-LN Kayla Cipta Mandiri Sriwijaya menyelenggarakan workshop intensif bertajuk 'Pengembangan Model Pembelajaran Berstandar Dunia Industri' yang diikuti oleh seluruh jajaran instruktur dan pengajar lembaga. Kegiatan ini bertujuan untuk meningkatkan kualitas pembelajaran serta menyelaraskan pelaksanaan pelatihan dengan kebutuhan industri dan standar kompetensi internasional.", "Workshop ini menghadirkan Dr. (Cand) Hadi Sutrisno, S.E., M.M., CHA, seorang praktisi perhotelan dan pakar pengembangan sumber daya manusia, sebagai narasumber utama. Dalam pemaparannya, beliau menjelaskan materi dan kurikulum pelatihan berbasis standar ASEAN serta standar internasional yang relevan dengan kebutuhan industri, khususnya di bidang perhotelan dan hospitality. Pembahasan mencakup penyelarasan kompetensi, standar pelayanan, serta penerapan pembelajaran vokasi yang berorientasi pada kebutuhan dunia kerja global.", "Materi workshop juga menekankan pentingnya penguatan kompetensi praktis hospitality, penerapan standar kebersihan dan sanitasi, komunikasi lintas budaya, serta pembentukan etos kerja profesional. Para instruktur didorong untuk memahami dan mengimplementasikan standar kompetensi tersebut ke dalam proses pembelajaran agar peserta pelatihan memiliki keterampilan, sikap, dan profesionalisme yang sesuai dengan tuntutan industri.", "Selain penyampaian materi, kegiatan ini menjadi wadah diskusi internal bagi jajaran instruktur dan pengajar LPK-LN Kayla Cipta Mandiri Sriwijaya untuk mengevaluasi pelaksanaan pelatihan, membahas pengembangan kurikulum, serta mengidentifikasi kebutuhan dan tantangan lembaga dalam meningkatkan mutu pendidikan vokasi. Melalui diskusi ini, diharapkan tercipta kesamaan persepsi dan komitmen bersama dalam mengembangkan sistem pembelajaran yang lebih efektif, terarah, dan berstandar internasional.", "Melalui workshop ini, LPK-LN Kayla Cipta Mandiri Sriwijaya berkomitmen untuk terus meningkatkan kualitas instruktur, memperkuat penerapan kurikulum berstandar ASEAN dan internasional, serta mengembangkan program pelatihan yang sesuai dengan kebutuhan industri. Dengan demikian, lembaga diharapkan mampu mencetak calon tenaga kerja yang kompeten, disiplin, adaptif, dan siap bersaing di pasar kerja global."]
+  },
+  {
+    id: "act-3",
     slug: "kunjungan-kepala-dinas-pendidikan-provinsi-sumsel",
     category: "Kegiatan",
     title: "Kunjungan oleh Kepala Dinas Pendidikan Provinsi Sumatera Selatan Ibu Hj. Mondyaboni, S.E., S.Kom., M.Si., M.Pd",
     excerpt:
       "Kepala Dinas Pendidikan Provinsi Sumatera Selatan Ibu Hj. Mondyaboni, S.E., S.Kom., M.Si., M.Pd mengunjungi LPK-LN Kayla Cipta Mandiri Sriwijaya untuk memberikan arahan kepada para instruktur LPK.",
     date: "28 Oktober 2026",
+    variant: "default",
+    mediaType: "image",
     image: "/activities/kunjungan.jpeg",
-    variant: "default" as const,
     content: [
       "LPK-LN Kayla Cipta Mandiri Sriwijaya mendapat kehormatan atas kunjungan kerja resmi dari Kepala Dinas Pendidikan Provinsi Sumatera Selatan, Ibu Hj. Mondyaboni, S.E., S.Kom., M.Si., M.Pd.",
       "Kunjungan ini bertujuan untuk meninjau secara langsung sarana prasarana pelatihan, kelayakan fasilitas laboratorium praktek (Front Office, Housekeeping, Restaurant, dan Barista), serta kesiapan sistem pembelajaran lembaga dalam menyalurkan tenaga kerja ke luar negeri.",
@@ -148,15 +189,16 @@ export const ACTIVITIES = [
     ],
   },
   {
-    id: "act-3",
+    id: "act-4",
     slug: "mou-lpk-kayla-cipta-mandiri-dengan-hotel-batiqa",
     category: "MoU",
     title: "MoU antara LPK-LN Kayla Cipta Mandiri Sriwijaya dengan Hotel Batiqa",
     excerpt:
       "Penandatanganan MoU antara LPK-LN Kayla Cipta Mandiri Sriwijaya dengan Hotel Batiqa untuk menjalin kerjasama dalam bidang pendidikan dan pelatihan perhotelan.",
     date: "28 Oktober 2026",
+    variant: "default",
+    mediaType: "image",
     image: "/activities/mou.jpeg",
-    variant: "default" as const,
     content: [
       "Sebagai wujud nyata komitmen penyaluran lulusan dan peningkatan mutu praktek kerja lapangan, LPK-LN Kayla Cipta Mandiri Sriwijaya resmi menandatangani Nota Kesepahaman (MoU) kemitraan strategis dengan manajemen Hotel Batiqa Palembang.",
       "Kerjasama ini mencakup berbagai ruang lingkup krusial, antara lain: penyediaan tempat Praktik Kerja Lapangan (On-the-Job Training) bagi peserta didik, program pengajar tamu (guest lecturer) dari praktisi hotel, hingga peluang rekrutmen kerja langsung bagi lulusan terbaik.",
@@ -164,7 +206,7 @@ export const ACTIVITIES = [
       "Dengan terjalinnya kemitraan strategis ini, peserta didik LPK-LN Kayla Cipta Mandiri Sriwijaya akan mendapatkan pengalaman praktek langsung di lingkungan kerja profesional sebelum diberangkatkan ke Jepang maupun Korea Selatan.",
     ],
   },
-] as const;
+];
 
 export const NAV_LINKS = [
   { href: "/#tentang-kami", label: "Tentang Kami" },

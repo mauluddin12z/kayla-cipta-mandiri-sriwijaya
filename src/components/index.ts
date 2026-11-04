@@ -5,6 +5,8 @@ export { BiayaSection } from "./BiayaSection";
 export { AdvantagesSection } from "./AdvantagesSection";
 export { ProgramsSection } from "./ProgramsSection";
 export { ActivitiesSection } from "./ActivitiesSection";
+export { VideoEmbed } from "./VideoEmbed";
+export { TikTokEmbed } from "./TikTokEmbed";
 export { RequirementsSection } from "./RequirementsSection";
 export { CtaSection } from "./CtaSection";
 export { SiteFooter } from "./SiteFooter";
