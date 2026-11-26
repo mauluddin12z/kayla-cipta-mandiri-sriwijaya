@@ -1,6 +1,6 @@
 import type { ReactElement, SVGProps } from "react";
-import { PROGRAMS } from "@/lib/constants";
-import type { ProgramIconKey } from "@/lib/constants";
+import Link from "next/link";
+import { COMPETENCY_PDF_HREF, PROGRAMS, type ProgramIconKey } from "@/lib/programs";
 import {
   PersonIcon,
   HousekeepingIcon,
@@ -44,7 +44,7 @@ export function ProgramsSection() {
             </p>
           </div>
           <a
-            href="/unit-kompetensi-kayla-hotel-academy.pdf"
+            href={COMPETENCY_PDF_HREF}
             download
             className="btn inline-flex items-center justify-center rounded-full bg-brand-yellow px-6 py-3 text-sm font-extrabold text-brand-navy hover:bg-brand-yellow-hover"
           >
@@ -52,42 +52,43 @@ export function ProgramsSection() {
           </a>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <ul role="list" className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PROGRAMS.map((program) => {
             const Icon = ICON_MAP[program.icon];
-            const isLanguage = program.id === "language";
-
             return (
-              <div
+              <li
                 key={program.id}
-                className={
-                  isLanguage
-                    ? "border-2 border-brand-blue-hover rounded-[22px] p-6 flex flex-col gap-4 bg-brand-blue-hover text-white shadow-md"
-                    : "border-2 border-brand-border rounded-[22px] p-6 flex flex-col gap-4 bg-white"
-                }
+                className="flex flex-col gap-3 rounded-[22px] border-2 border-brand-border bg-white p-6"
               >
                 <div
                   aria-hidden="true"
-                  className={`w-13 h-13 rounded-full flex items-center justify-center shadow-sm ${isLanguage ? "bg-white" : "bg-brand-yellow"}`}
+                  className="flex size-13 items-center justify-center rounded-full bg-brand-yellow shadow-sm"
                 >
                   <Icon
-                    className={`w-6.5 h-6.5 ${isLanguage ? "text-brand-blue" : "text-brand-navy"}`}
+                    className="size-6.5 text-brand-navy"
                   />
                 </div>
                 <h3 lang="en" className="m-0 text-lg font-extrabold">
                   {program.title}
                 </h3>
                 {"units" in program && (
-                  <ul className="list-disc space-y-2 pl-5 text-base leading-relaxed text-brand-muted marker:text-brand-blue">
-                    {program.units.map((unit) => (
-                      <li key={unit}>{unit}</li>
-                    ))}
-                  </ul>
+                  <>
+                    <p className="text-base leading-relaxed text-brand-muted">
+                      {program.description}
+                    </p>
+                    <Link
+                      href={`/bidang-kerja/${program.id}`}
+                      className="mt-auto flex min-h-11 items-center self-start text-sm font-extrabold text-brand-blue-hover underline underline-offset-4 hover:text-brand-navy"
+                    >
+                      Lihat {program.units.length} unit kompetensi{" "}
+                      <span lang="en" className="sr-only">{program.title}</span>
+                    </Link>
+                  </>
                 )}
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </section>
   );
