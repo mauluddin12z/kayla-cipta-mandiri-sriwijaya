@@ -22,7 +22,7 @@ const FEE_ICON_MAP: Record<
 
 export function BiayaSection() {
   return (
-    <section id="biaya" aria-labelledby="fees-heading" className="bg-brand-blue-hover px-6 py-14 sm:py-20">
+    <section id="biaya" tabIndex={-1} aria-labelledby="fees-heading" className="bg-brand-blue-hover px-6 py-14 sm:py-20">
       <div className="max-w-295 mx-auto grid items-center gap-8 md:grid-cols-2 lg:gap-14">
         <div className="flex flex-col items-start gap-5">
           <h2 id="fees-heading" className="m-0 text-3xl sm:text-5xl font-extrabold text-white leading-tight">

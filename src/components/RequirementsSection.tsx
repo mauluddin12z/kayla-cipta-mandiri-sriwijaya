@@ -10,6 +10,7 @@ export function RequirementsSection() {
   return (
     <section
       id="persyaratan"
+      tabIndex={-1}
       aria-labelledby="requirements-heading"
       className="bg-brand-subtle px-6 py-14 sm:py-20"
     >

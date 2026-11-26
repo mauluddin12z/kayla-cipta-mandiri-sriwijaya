@@ -9,6 +9,7 @@ export const SITE = {
   phone: "085121289388",
   phoneHref: "https://wa.me/6285121289388",
   email: "kaylaciptamandiri@gmail.com",
+  registrationPeriod: "November–Desember",
   copyrightYear: 2026,
 } as const;
 

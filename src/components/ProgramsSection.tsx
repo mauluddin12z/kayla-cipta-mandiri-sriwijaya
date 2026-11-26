@@ -26,6 +26,7 @@ export function ProgramsSection() {
   return (
     <section
       id="program"
+      tabIndex={-1}
       aria-labelledby="programs-heading"
       className="bg-white px-6 py-14 sm:py-20"
     >

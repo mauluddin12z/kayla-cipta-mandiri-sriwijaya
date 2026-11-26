@@ -3,7 +3,7 @@ import { SITE } from "@/lib/constants";
 
 export function TentangKamiSection() {
   return (
-    <section id="tentang-kami" aria-labelledby="about-heading" className="bg-brand-subtle px-6 py-14 sm:py-20">
+    <section id="tentang-kami" tabIndex={-1} aria-labelledby="about-heading" className="bg-brand-subtle px-6 py-14 sm:py-20">
       <div className="max-w-295 mx-auto grid items-center gap-10 md:grid-cols-2 lg:gap-20">
         <div className="relative">
           {/* Decorative bg block */}

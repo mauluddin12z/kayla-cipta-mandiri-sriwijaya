@@ -7,6 +7,7 @@ export function ActivitiesSection() {
   return (
     <section
       id="kegiatan"
+      tabIndex={-1}
       aria-labelledby="activities-heading"
       className="bg-brand-subtle px-6 py-14 sm:py-20"
     >
