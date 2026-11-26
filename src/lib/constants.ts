@@ -16,11 +16,11 @@ export const SITE = {
 export const FEES = {
   total: "Rp12.500.000",
   feeItems: [
-    { label: "Sertifikasi", icon: "certificate" },
-    { label: "Buku diklat", icon: "book" },
-    { label: "Seragam", icon: "shirt" },
-    { label: "Bahan baku praktik", icon: "tools" },
-    { label: "Field trip", icon: "map" },
+    "Sertifikasi",
+    "Buku diklat",
+    "Seragam",
+    "Bahan Baku Praktik",
+    "Field trip",
   ],
 } as const;
 
