@@ -9,10 +9,10 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "LPK Kayla Cipta Mandiri Sriwijaya - Pelatihan Kerja ke Jepang dan Korea",
-  description:
-    "Lembaga Pelatihan Kerja Kayla Cipta Mandiri Sriwijaya (LPK-LN) Palembang. Membuka penerimaan peserta didik baru untuk pelatihan kerja ke Jepang dan Korea.",
+  title: "Kayla Hotel Academy - Pelatihan Kerja ke Jepang dan Korea",
+  description: "Kayla Hotel Academy. Kuliah Singkat Kerja Mendunia!",
   keywords: [
+    "Kayla Hotel Academy",
     "LPK Kayla Cipta Mandiri Sriwijaya",
     "LPK Palembang",
     "Kerja ke Jepang",
