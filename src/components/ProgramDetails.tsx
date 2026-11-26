@@ -26,9 +26,13 @@ function getUnitRanges(count: number) {
 }
 
 export function getProgramMetadata(program: CompetencyProgram): Metadata {
+  const title = `Unit Kompetensi ${program.title} | Kayla Hotel Academy`;
+  const { description } = program;
+
   return {
-    title: `${program.title} - ${SITE.fullName}`,
-    description: program.description,
+    title,
+    description,
+    openGraph: { title, description },
   };
 }
 

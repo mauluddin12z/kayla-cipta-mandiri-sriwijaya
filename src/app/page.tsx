@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   SiteHeader,
   HeroSection,
@@ -10,6 +11,16 @@ import {
   SiteFooter,
 } from "@/components";
 import { SITE } from "@/lib/constants";
+
+const title = "Kayla Hotel Academy Palembang | Pelatihan Perhotelan";
+const description =
+  "Informasi bidang pelatihan perhotelan, unit kompetensi, biaya, dan persyaratan pendaftaran Kayla Hotel Academy di Palembang.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: { title, description },
+};
 
 /**
  * Homepage — assembles page-level sections in document order.

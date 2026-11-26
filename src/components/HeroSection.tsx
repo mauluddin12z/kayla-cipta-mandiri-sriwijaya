@@ -46,6 +46,7 @@ export function HeroSection() {
             className="m-0 text-[clamp(1.75rem,8.2vw,3rem)] font-black leading-[1.02] tracking-tight text-brand-yellow uppercase sm:text-5xl xl:text-[4rem]"
             style={{ textShadow: "0 4px 24px rgba(14,35,84,0.5)" }}
           >
+            <span className="sr-only">Pelatihan perhotelan Kayla Hotel Academy di Palembang. </span>
             <span className="block">Kuliah Singkat</span>{" "}
             <span className="block"><span className="text-white">Kerja</span> Mendunia</span>
           </h1>
