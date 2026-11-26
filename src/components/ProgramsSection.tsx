@@ -1,6 +1,11 @@
 import type { ReactElement, SVGProps } from "react";
 import Link from "next/link";
-import { COMPETENCY_PDF_HREF, PROGRAMS, type ProgramIconKey } from "@/lib/programs";
+import {
+  COMPETENCY_PDF_HREF,
+  COMPETENCY_PDF_LABEL,
+  PROGRAMS,
+  type ProgramIconKey,
+} from "@/lib/programs";
 import {
   PersonIcon,
   HousekeepingIcon,
@@ -48,7 +53,7 @@ export function ProgramsSection() {
             download
             className="btn inline-flex items-center justify-center rounded-full bg-brand-yellow px-6 py-3 text-sm font-extrabold text-brand-navy hover:bg-brand-yellow-hover"
           >
-            Unduh PDF Unit Kompetensi
+            {COMPETENCY_PDF_LABEL}
           </a>
         </div>
 

@@ -1,6 +1,7 @@
 import { COMPETENCY_UNITS } from "./competency-units";
 
 export const COMPETENCY_PDF_HREF = "/unit-kompetensi-kayla-hotel-academy.pdf";
+export const COMPETENCY_PDF_LABEL = "Unduh PDF kompetensi semua bidang";
 
 export const COMPETENCY_PROGRAMS = {
   frontOffice: {
