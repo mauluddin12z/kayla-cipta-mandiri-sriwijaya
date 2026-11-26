@@ -1,5 +1,7 @@
 'use server'
 
+import { readRegistrationValues, validateRegistration, type FieldErrors } from './registration'
+
 /**
  * Server Action: submitRegistration
  *
@@ -13,15 +15,19 @@
  *  4. Salin URL deployment ke .env.local sebagai GOOGLE_SCRIPT_URL
  */
 
-export type FormState = {
-  status: 'idle' | 'success' | 'error'
-  message: string
-}
+export type FormState =
+  | { status: 'idle' }
+  | { status: 'invalid'; errors: FieldErrors }
+  | { status: 'success' | 'error'; message: string }
 
 export async function submitRegistration(
   _prevState: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  const values = readRegistrationValues(formData)
+  const errors = validateRegistration(values)
+  if (Object.keys(errors).length) return { status: 'invalid', errors }
+
   const scriptUrl = process.env.GOOGLE_SCRIPT_URL
 
   if (!scriptUrl) {
@@ -34,24 +40,12 @@ export async function submitRegistration(
   }
 
   const payload = {
-    nama: (formData.get('nama') as string)?.trim(),
-    nik: (formData.get('nik') as string)?.trim(),
-    whatsapp: (formData.get('whatsapp') as string)?.trim(),
-    email: (formData.get('email') as string)?.trim() || '-',
-    jenisKelamin: formData.get('jenisKelamin') as string,
-    usia: (formData.get('usia') as string)?.trim(),
-    alamat: (formData.get('alamat') as string)?.trim(),
-    kota: (formData.get('kota') as string)?.trim(),
-    pendidikan: formData.get('pendidikan') as string,
-    pesan: (formData.get('pesan') as string)?.trim() || '-',
+    ...Object.fromEntries(Object.entries(values).map(([name, value]) => [name, value.trim()])),
+    email: values.email.trim() || '-',
+    pesan: values.pesan.trim() || '-',
     timestamp: new Date().toLocaleString('id-ID', {
       timeZone: 'Asia/Jakarta',
     }),
-  }
-
-  // Basic server-side validation
-  if (!payload.nama || !payload.nik || !payload.whatsapp || !payload.usia || !payload.alamat || !payload.kota) {
-    return { status: 'error', message: 'Mohon lengkapi semua kolom wajib.' }
   }
 
   try {
@@ -67,9 +61,9 @@ export async function submitRegistration(
 
     // Google Apps Script selalu mengembalikan HTTP 200 bahkan saat error di script.
     // Cek JSON status secara eksplisit:
-    const result = await res.json().catch(() => null)
-    if (result && result.status === 'error') {
-      throw new Error(result.message || 'Error dari Google Apps Script')
+    const result: unknown = await res.json()
+    if (typeof result !== 'object' || result === null || !('status' in result) || result.status !== 'ok') {
+      throw new Error('Registration was not confirmed')
     }
 
     return {
@@ -77,12 +71,12 @@ export async function submitRegistration(
       message:
         'Pendaftaran berhasil dikirim! Kami akan menghubungi Anda dalam 1×24 jam.',
     }
-  } catch (err) {
-    console.error('Failed to submit to Google Sheets:', err)
+  } catch {
+    console.error('Registration endpoint did not confirm the submission.')
     return {
       status: 'error',
       message:
-        'Gagal mengirim data. Silakan coba lagi atau hubungi kami via WhatsApp.',
+        'Pendaftaran belum terkonfirmasi. Silakan coba lagi atau hubungi kami melalui WhatsApp.',
     }
   }
 }

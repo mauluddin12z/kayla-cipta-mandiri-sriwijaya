@@ -1,18 +1,31 @@
 "use client";
 
-import { useActionState } from "react";
-import { useFormStatus } from "react-dom";
+import {
+  startTransition,
+  useActionState,
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import { submitRegistration, type FormState } from "@/lib/actions";
 import { SITE } from "@/lib/constants";
+import {
+  EMPTY_REGISTRATION_VALUES,
+  NIK_PATTERN,
+  REGISTRATION_AGE,
+  readRegistrationValues,
+  validateRegistration,
+  type FieldErrors,
+  type RegistrationField,
+} from "@/lib/registration";
 import Link from "next/link";
 import { CheckmarkIcon } from "@/components/icons";
 import Image from "next/image";
 
-// ---------------------------------------------------------------------------
-// Submit button – reads pending state from parent <form>
-// ---------------------------------------------------------------------------
-function SubmitButton() {
-  const { pending } = useFormStatus();
+function SubmitButton({ pending }: Readonly<{ pending: boolean }>) {
   return (
     <button
       type="submit"
@@ -24,44 +37,129 @@ function SubmitButton() {
   );
 }
 
-// ---------------------------------------------------------------------------
-// Reusable field wrapper
-// ---------------------------------------------------------------------------
+type FieldControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+type FieldAttributes = {
+  id: RegistrationField;
+  name: RegistrationField;
+  value: string;
+  required: boolean;
+  onChange: (event: ChangeEvent<FieldControl>) => void;
+  "aria-describedby"?: string;
+  "aria-invalid"?: true;
+  className: string;
+};
+
 function Field({
   name,
   label,
   hint,
-  required,
+  required = false,
+  value,
+  error,
+  onChange,
   children,
 }: Readonly<{
-  name: string;
+  name: RegistrationField;
   label: string;
   hint?: string;
   required?: boolean;
-  children: React.ReactNode;
+  value: string;
+  error?: string;
+  onChange: (name: RegistrationField, value: string) => void;
+  children: (attributes: FieldAttributes) => ReactNode;
 }>) {
+  const descriptions = [hint && `${name}-hint`, error && `${name}-error`]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={name} className="text-sm font-bold text-brand-navy">
         {label}
-        {required && <span aria-hidden="true" className="text-red-700 ml-0.5">*</span>}
+        {required ? (
+          <span aria-hidden="true" className="ml-1 text-red-700">*</span>
+        ) : (
+          <span className="font-medium text-brand-muted"> (opsional)</span>
+        )}
       </label>
       {hint && <p id={`${name}-hint`} className="text-sm text-brand-muted">{hint}</p>}
-      {children}
+      {children({
+        id: name,
+        name,
+        value,
+        required,
+        onChange: (event) => onChange(name, event.currentTarget.value),
+        "aria-describedby": descriptions || undefined,
+        "aria-invalid": error ? true : undefined,
+        className: inputCls,
+      })}
+      {error && <p id={`${name}-error`} className="text-sm font-semibold text-red-700">{error}</p>}
     </div>
   );
 }
 
 const inputCls =
-  "w-full rounded-xl border border-brand-muted/60 bg-white px-4 py-3 text-base font-medium text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition";
+  "w-full rounded-xl border border-brand-muted/60 bg-white px-4 py-3 text-base font-medium text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent aria-invalid:border-red-700 aria-invalid:focus:ring-red-700 transition";
 
-// ---------------------------------------------------------------------------
-// Main form component
-// ---------------------------------------------------------------------------
-const initialState: FormState = { status: "idle", message: "" };
+const initialState: FormState = { status: "idle" };
+
+function enableInlineValidation(form: HTMLFormElement | null) {
+  // Keep the native constraints active until JavaScript attaches to the form.
+  if (form) form.noValidate = true;
+}
 
 export default function DaftarPage() {
-  const [state, formAction] = useActionState(submitRegistration, initialState);
+  const [state, formAction, pending] = useActionState(submitRegistration, initialState);
+  const [values, setValues] = useState(EMPTY_REGISTRATION_VALUES);
+  const [hasValidated, setHasValidated] = useState(false);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const errors: FieldErrors = hasValidated
+    ? validateRegistration(values)
+    : state.status === "invalid" ? state.errors : {};
+
+  useEffect(() => {
+    if (state.status === "invalid") {
+      const firstInvalid = Object.keys(state.errors)[0];
+      if (firstInvalid) document.getElementById(firstInvalid)?.focus();
+    } else if (state.status === "error" || state.status === "success") {
+      resultRef.current?.focus();
+    }
+  }, [state]);
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (pending) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const submitted = readRegistrationValues(formData);
+    const firstInvalid = Object.keys(validateRegistration(submitted))[0];
+    setValues(submitted);
+
+    if (firstInvalid) {
+      setHasValidated(true);
+      requestAnimationFrame(() => {
+        const control = form.elements.namedItem(firstInvalid);
+        if (control instanceof HTMLElement) control.focus();
+      });
+      return;
+    }
+
+    // Keep the current controls when the server responds with a failure.
+    startTransition(() => formAction(formData));
+  }
+
+  function field(name: RegistrationField) {
+    return {
+      name,
+      value: values[name],
+      error: errors[name],
+      onChange: (field: RegistrationField, value: string) => {
+        setValues((current) => ({ ...current, [field]: value }));
+      },
+    };
+  }
 
   return (
     <div className="min-h-screen bg-brand-subtle">
@@ -113,7 +211,7 @@ export default function DaftarPage() {
                   strokeWidth={3}
                 />
               </div>
-              <div role="status" className="flex flex-col gap-2">
+              <div ref={resultRef} role="status" tabIndex={-1} className="flex flex-col gap-2">
                 <h2 className="m-0 text-2xl font-extrabold text-brand-navy">
                   Pendaftaran Terkirim!
                 </h2>
@@ -140,18 +238,24 @@ export default function DaftarPage() {
             </div>
           ) : (
             <form
+              ref={enableInlineValidation}
               action={formAction}
+              onSubmit={handleSubmit}
               className="bg-white rounded-3xl p-5 sm:p-10 flex flex-col gap-6 shadow-sm border border-brand-border"
             >
               {/* Error banner */}
               {state.status === "error" && (
                 <div
+                  ref={resultRef}
                   role="alert"
+                  tabIndex={-1}
                   className="bg-red-50 border border-red-200 rounded-xl px-5 py-4 text-sm font-semibold text-red-700"
                 >
                   {state.message}
                 </div>
               )}
+
+              <p className="text-sm text-brand-muted">Kolom bertanda <span className="font-bold text-red-700">*</span> wajib diisi.</p>
 
               {/* Section: Data Diri */}
               <div className="flex flex-col gap-5">
@@ -159,96 +263,53 @@ export default function DaftarPage() {
                   Data Diri
                 </h2>
 
-                <Field name="nama" label="Nama Lengkap" hint="Gunakan nama sesuai KTP." required>
-                  <input
-                    id="nama"
-                    type="text"
-                    name="nama"
-                    autoComplete="name"
-                    aria-describedby="nama-hint"
-                    required
-                    className={inputCls}
-                  />
+                <Field {...field("nama")} label="Nama Lengkap" hint="Gunakan nama sesuai KTP." required>
+                  {(attributes) => <input {...attributes} type="text" autoComplete="name" />}
                 </Field>
 
-                <Field name="nik" label="NIK (Nomor Induk Kependudukan)" hint="Masukkan 16 digit NIK sesuai KTP." required>
-                  <input
-                    id="nik"
-                    type="text"
-                    name="nik"
-                    aria-describedby="nik-hint"
-                    pattern="[0-9]{16}"
-                    inputMode="numeric"
-                    maxLength={16}
-                    title="NIK harus berupa 16 digit angka"
-                    required
-                    className={inputCls}
-                  />
+                <Field {...field("nik")} label="NIK (Nomor Induk Kependudukan)" hint="Masukkan 16 digit NIK sesuai KTP." required>
+                  {(attributes) => (
+                    <input
+                      {...attributes}
+                      type="text"
+                      pattern={NIK_PATTERN}
+                      inputMode="numeric"
+                      maxLength={16}
+                      title="NIK harus berupa 16 digit angka"
+                    />
+                  )}
                 </Field>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <Field name="whatsapp" label="Nomor WhatsApp" required>
-                    <input
-                      id="whatsapp"
-                      type="tel"
-                      name="whatsapp"
-                      autoComplete="tel"
-                      required
-                      className={inputCls}
-                    />
+                  <Field {...field("whatsapp")} label="Nomor WhatsApp" required>
+                    {(attributes) => <input {...attributes} type="tel" autoComplete="tel" />}
                   </Field>
-                  <Field name="email" label="Email (opsional)">
-                    <input
-                      id="email"
-                      type="email"
-                      name="email"
-                      autoComplete="email"
-                      className={inputCls}
-                    />
+                  <Field {...field("email")} label="Email">
+                    {(attributes) => <input {...attributes} type="email" autoComplete="email" />}
                   </Field>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <Field name="jenisKelamin" label="Jenis Kelamin" required>
-                    <select id="jenisKelamin" name="jenisKelamin" required className={inputCls}>
-                      <option value="">Pilih jenis kelamin</option>
-                      <option value="Laki-laki">Laki-laki</option>
-                      <option value="Perempuan">Perempuan</option>
-                    </select>
+                  <Field {...field("jenisKelamin")} label="Jenis Kelamin" required>
+                    {(attributes) => (
+                      <select {...attributes}>
+                        <option value="">Pilih jenis kelamin</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                      </select>
+                    )}
                   </Field>
-                  <Field name="usia" label="Usia (tahun)" required>
-                    <input
-                      id="usia"
-                      type="number"
-                      name="usia"
-                      min={18}
-                      max={38}
-                      required
-                      className={inputCls}
-                    />
+                  <Field {...field("usia")} label="Usia (tahun)" required>
+                    {(attributes) => <input {...attributes} type="number" {...REGISTRATION_AGE} />}
                   </Field>
                 </div>
 
-                <Field name="alamat" label="Alamat Lengkap" hint="Gunakan alamat sesuai KTP atau tempat tinggal saat ini." required>
-                  <textarea
-                    id="alamat"
-                    name="alamat"
-                    rows={2}
-                    autoComplete="street-address"
-                    aria-describedby="alamat-hint"
-                    required
-                    className={inputCls}
-                  />
+                <Field {...field("alamat")} label="Alamat Lengkap" hint="Gunakan alamat sesuai KTP atau tempat tinggal saat ini." required>
+                  {(attributes) => <textarea {...attributes} rows={2} autoComplete="street-address" />}
                 </Field>
 
-                <Field name="kota" label="Kota atau Kabupaten Asal" required>
-                  <input
-                    id="kota"
-                    type="text"
-                    name="kota"
-                    required
-                    className={inputCls}
-                  />
+                <Field {...field("kota")} label="Kota atau Kabupaten Asal" required>
+                  {(attributes) => <input {...attributes} type="text" />}
                 </Field>
               </div>
 
@@ -258,29 +319,26 @@ export default function DaftarPage() {
                   Pendidikan &amp; Lainnya
                 </h2>
 
-                <Field name="pendidikan" label="Pendidikan Terakhir" required>
-                  <select id="pendidikan" name="pendidikan" required className={inputCls}>
-                    <option value="">Pilih pendidikan terakhir</option>
-                    <option value="SMA/SMK">SMA / SMK</option>
-                    <option value="D1/D2/D3">D1 / D2 / D3</option>
-                    <option value="S1">S1</option>
-                    <option value="Lainnya">Lainnya</option>
-                  </select>
+                <Field {...field("pendidikan")} label="Pendidikan Terakhir" required>
+                  {(attributes) => (
+                    <select {...attributes}>
+                      <option value="">Pilih pendidikan terakhir</option>
+                      <option value="SMA/SMK">SMA / SMK</option>
+                      <option value="D1/D2/D3">D1 / D2 / D3</option>
+                      <option value="S1">S1</option>
+                      <option value="Lainnya">Lainnya</option>
+                    </select>
+                  )}
                 </Field>
 
-                <Field name="pesan" label="Pesan atau Pertanyaan Tambahan (opsional)">
-                  <textarea
-                    id="pesan"
-                    name="pesan"
-                    rows={4}
-                    className={inputCls}
-                  />
+                <Field {...field("pesan")} label="Pesan atau Pertanyaan Tambahan">
+                  {(attributes) => <textarea {...attributes} rows={4} />}
                 </Field>
               </div>
 
               {/* Actions */}
               <div className="flex flex-col gap-3 pt-2">
-                <SubmitButton />
+                <SubmitButton pending={pending} />
                 <a
                   href={SITE.phoneHref}
                   target="_blank"

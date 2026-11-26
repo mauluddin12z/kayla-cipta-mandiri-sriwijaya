@@ -67,6 +67,8 @@ export interface Activity {
   content: readonly string[];
 }
 
+export const BATIQA_MOU_SLUG = "mou-lpk-kayla-cipta-mandiri-dengan-hotel-batiqa";
+
 export const ACTIVITIES: readonly Activity[] = [
   {
     id: "act-1",
@@ -128,7 +130,7 @@ export const ACTIVITIES: readonly Activity[] = [
   },
   {
     id: "act-4",
-    slug: "mou-lpk-kayla-cipta-mandiri-dengan-hotel-batiqa",
+    slug: BATIQA_MOU_SLUG,
     category: "MoU",
     title: "MoU LPK-LN Kayla Cipta Mandiri Sriwijaya dengan Hotel Batiqa",
     excerpt:

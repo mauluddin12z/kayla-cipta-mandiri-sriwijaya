@@ -1,5 +1,6 @@
 import type { ReactElement, SVGProps } from "react";
 import Link from "next/link";
+import { BATIQA_MOU_SLUG } from "@/lib/constants";
 import {
   COMPETENCY_PDF_HREF,
   COMPETENCY_PDF_LABEL,
@@ -94,6 +95,18 @@ export function ProgramsSection() {
             );
           })}
         </ul>
+
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-brand-border bg-brand-subtle px-5 py-4 sm:px-6">
+          <p className="max-w-2xl text-base leading-relaxed text-brand-navy">
+            Kerja sama dengan Hotel Batiqa Palembang mencakup penyediaan tempat praktik kerja lapangan bagi peserta.
+          </p>
+          <Link
+            href={`/kegiatan/${BATIQA_MOU_SLUG}`}
+            className="inline-flex min-h-11 items-center text-sm font-bold text-brand-blue-hover underline underline-offset-4 hover:text-brand-navy"
+          >
+            Baca kerja sama dengan Hotel Batiqa
+          </Link>
+        </div>
       </div>
     </section>
   );
