@@ -11,18 +11,15 @@ export function RequirementsSection() {
     <section
       id="persyaratan"
       aria-labelledby="requirements-heading"
-      className="bg-brand-subtle px-6 py-20"
+      className="bg-brand-subtle px-6 py-14 sm:py-20"
     >
       <div className="max-w-295 mx-auto flex flex-col gap-10">
         <div className="flex flex-col gap-3 max-w-170">
-          <span className="text-[13px] font-extrabold text-brand-blue tracking-wider uppercase">
-            Persyaratan Peserta
-          </span>
           <h2
             id="requirements-heading"
             className="m-0 text-3xl sm:text-4xl lg:text-[42px] leading-tight font-extrabold tracking-tight"
           >
-            Pastikan Anda memenuhi syarat sebelum mendaftar
+            Persyaratan Peserta
           </h2>
         </div>
 
@@ -46,13 +43,13 @@ export function RequirementsSection() {
         {/* Row 2: Height & health */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {/* Height */}
-          <div className="bg-white rounded-[22px] p-8 flex flex-col gap-5 shadow-sm">
+          <div className="bg-white rounded-[22px] p-5 sm:p-8 flex flex-col gap-5 shadow-sm">
             <h3 className="m-0 text-xl font-extrabold">Tinggi Badan Minimal</h3>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {HEIGHT_REQUIREMENTS.map(({ label, value, variant }) => (
                 <div
                   key={label}
-                  className={`rounded-2xl p-5 flex flex-col gap-1 ${variant === "yellow" ? "bg-brand-yellow" : "bg-brand-subtle"}`}
+                  className={`rounded-2xl p-3 sm:p-5 flex flex-col gap-1 ${variant === "yellow" ? "bg-brand-yellow" : "bg-brand-subtle"}`}
                 >
                   <span
                     className={`text-sm font-bold ${variant === "yellow" ? "text-brand-navy" : "text-brand-muted"}`}
@@ -60,7 +57,7 @@ export function RequirementsSection() {
                     {label}
                   </span>
                   <span
-                    className={`text-[32px] font-extrabold ${variant === "yellow" ? "text-brand-navy" : "text-brand-blue"}`}
+                    className={`text-2xl sm:text-[32px] font-extrabold ${variant === "yellow" ? "text-brand-navy" : "text-brand-blue-hover"}`}
                   >
                     {value}
                   </span>
@@ -70,7 +67,7 @@ export function RequirementsSection() {
           </div>
 
           {/* Health */}
-          <div className="bg-white rounded-[22px] p-8 flex flex-col gap-5 shadow-sm">
+          <div className="bg-white rounded-[22px] p-5 sm:p-8 flex flex-col gap-5 shadow-sm">
             <h3 className="m-0 text-xl font-extrabold">Kesehatan</h3>
             <ul className="flex flex-col gap-3.5 list-none m-0 p-0">
               {HEALTH_REQUIREMENTS.map((req) => (
@@ -88,15 +85,10 @@ export function RequirementsSection() {
         </div>
 
         {/* Row 3: Required documents */}
-        <div className="bg-brand-blue rounded-[26px] p-9 flex flex-wrap items-center justify-between gap-7 shadow-lg">
-          <div className="flex flex-col gap-2">
-            <span className="text-[13px] font-extrabold tracking-wider uppercase text-brand-yellow">
-              Siapkan
-            </span>
-            <h3 className="m-0 text-[26px] leading-tight font-extrabold text-white">
-              Dokumen yang harus dibawa
-            </h3>
-          </div>
+        <div className="bg-brand-blue-hover rounded-[26px] p-5 sm:p-9 flex flex-wrap items-center justify-between gap-7 shadow-lg">
+          <h3 className="m-0 text-xl sm:text-[26px] leading-tight font-extrabold text-white">
+            Dokumen yang harus dibawa
+          </h3>
           <div className="flex flex-wrap gap-3">
             {REQUIRED_DOCUMENTS.map(({ label, variant }) => (
               <span

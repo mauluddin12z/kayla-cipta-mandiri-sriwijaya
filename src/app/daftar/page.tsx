@@ -28,30 +28,32 @@ function SubmitButton() {
 // Reusable field wrapper
 // ---------------------------------------------------------------------------
 function Field({
+  name,
   label,
+  hint,
   required,
   children,
 }: Readonly<{
+  name: string;
   label: string;
+  hint?: string;
   required?: boolean;
   children: React.ReactNode;
 }>) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-sm font-bold text-brand-navy">
+      <label htmlFor={name} className="text-sm font-bold text-brand-navy">
         {label}
-        {required && <span className="text-red-500 ml-0.5">*</span>}
+        {required && <span aria-hidden="true" className="text-red-700 ml-0.5">*</span>}
       </label>
+      {hint && <p id={`${name}-hint`} className="text-sm text-brand-muted">{hint}</p>}
       {children}
     </div>
   );
 }
 
 const inputCls =
-  "w-full rounded-xl border border-brand-border bg-white px-4 py-3 text-[15px] font-medium text-brand-navy placeholder:text-brand-muted/60 focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition";
-
-const selectCls =
-  "w-full rounded-xl border border-brand-border bg-white px-4 py-3 text-[15px] font-medium text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition appearance-none";
+  "w-full rounded-xl border border-brand-muted/60 bg-white px-4 py-3 text-base font-medium text-brand-navy focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent transition";
 
 // ---------------------------------------------------------------------------
 // Main form component
@@ -64,41 +66,36 @@ export default function DaftarPage() {
   return (
     <div className="min-h-screen bg-brand-subtle">
       {/* Top bar */}
-      <div className="bg-brand-blue px-6 py-4">
-        <div className="max-w-3xl mx-auto flex items-center justify-between gap-4">
+      <header className="bg-brand-blue-hover px-4 py-4 sm:px-6">
+        <div className="max-w-3xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
             className="flex items-center gap-2 text-white font-extrabold text-lg no-underline hover:text-brand-yellow transition-colors"
           >
             <div
-              className="w-10 h-10 bg-brand-yellow aspect-square p-2 rounded-lg flex items-center justify-center"
-              aria-hidden="true"
+              className="w-10 h-10 shrink-0 bg-brand-yellow aspect-square p-2 rounded-lg flex items-center justify-center"
             >
-              <Image src="/logo.svg" alt="LPK Logo" width={100} height={100} />
+              <Image src="/logo.svg" alt="" width={100} height={100} />
             </div>
-            <span className="hidden sm:inline">{SITE.fullName}</span>
-            <span className="sm:hidden">{SITE.name}</span>
+            <span className="text-sm sm:text-base">{SITE.name}</span>
           </Link>
           <a
             href={SITE.phoneHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm font-bold text-brand-yellow hover:text-white transition-colors"
+            className="text-sm font-bold text-white underline underline-offset-4 hover:text-brand-yellow transition-colors"
           >
             Butuh bantuan? WhatsApp kami
           </a>
         </div>
-      </div>
+      </header>
 
-      <main className="px-6 py-12">
+      <main className="px-4 py-8 sm:px-6 sm:py-12">
         <div className="max-w-3xl mx-auto flex flex-col gap-8">
           {/* Header */}
           <div className="flex flex-col gap-2">
-            <span className="text-[13px] font-extrabold text-brand-blue tracking-wider uppercase">
-              Formulir Pendaftaran
-            </span>
             <h1 className="m-0 text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-navy leading-tight">
-              Daftar Pelatihan Kerja ke Jepang &amp; Korea
+              Formulir Pendaftaran Pelatihan Kerja
             </h1>
             <p className="m-0 text-base text-brand-muted font-medium leading-relaxed mt-1">
               Isi formulir di bawah ini dengan lengkap dan benar. Kami akan
@@ -109,14 +106,14 @@ export default function DaftarPage() {
 
           {/* Success state */}
           {state.status === "success" ? (
-            <div className="bg-white rounded-3xl p-10 flex flex-col items-center gap-5 text-center shadow-sm border border-brand-border">
+            <div className="bg-white rounded-3xl p-5 sm:p-10 flex flex-col items-center gap-5 text-center shadow-sm border border-brand-border">
               <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center">
                 <CheckmarkIcon
                   className="w-8 h-8 text-green-600"
                   strokeWidth={3}
                 />
               </div>
-              <div className="flex flex-col gap-2">
+              <div role="status" className="flex flex-col gap-2">
                 <h2 className="m-0 text-2xl font-extrabold text-brand-navy">
                   Pendaftaran Terkirim!
                 </h2>
@@ -144,7 +141,7 @@ export default function DaftarPage() {
           ) : (
             <form
               action={formAction}
-              className="bg-white rounded-3xl p-8 sm:p-10 flex flex-col gap-6 shadow-sm border border-brand-border"
+              className="bg-white rounded-3xl p-5 sm:p-10 flex flex-col gap-6 shadow-sm border border-brand-border"
             >
               {/* Error banner */}
               {state.status === "error" && (
@@ -162,21 +159,24 @@ export default function DaftarPage() {
                   Data Diri
                 </h2>
 
-                <Field label="Nama Lengkap" required>
+                <Field name="nama" label="Nama Lengkap" hint="Gunakan nama sesuai KTP." required>
                   <input
+                    id="nama"
                     type="text"
                     name="nama"
-                    placeholder="Sesuai KTP"
+                    autoComplete="name"
+                    aria-describedby="nama-hint"
                     required
                     className={inputCls}
                   />
                 </Field>
 
-                <Field label="NIK (Nomor Induk Kependudukan)" required>
+                <Field name="nik" label="NIK (Nomor Induk Kependudukan)" hint="Masukkan 16 digit NIK sesuai KTP." required>
                   <input
+                    id="nik"
                     type="text"
                     name="nik"
-                    placeholder="16 digit NIK sesuai KTP"
+                    aria-describedby="nik-hint"
                     pattern="[0-9]{16}"
                     inputMode="numeric"
                     maxLength={16}
@@ -187,38 +187,40 @@ export default function DaftarPage() {
                 </Field>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <Field label="Nomor WhatsApp" required>
+                  <Field name="whatsapp" label="Nomor WhatsApp" required>
                     <input
+                      id="whatsapp"
                       type="tel"
                       name="whatsapp"
-                      placeholder="08xxxxxxxxxx"
+                      autoComplete="tel"
                       required
                       className={inputCls}
                     />
                   </Field>
-                  <Field label="Email">
+                  <Field name="email" label="Email (opsional)">
                     <input
+                      id="email"
                       type="email"
                       name="email"
-                      placeholder="email@contoh.com (opsional)"
+                      autoComplete="email"
                       className={inputCls}
                     />
                   </Field>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                  <Field label="Jenis Kelamin" required>
-                    <select name="jenisKelamin" required className={selectCls}>
-                      <option value="">— Pilih —</option>
+                  <Field name="jenisKelamin" label="Jenis Kelamin" required>
+                    <select id="jenisKelamin" name="jenisKelamin" required className={inputCls}>
+                      <option value="">Pilih jenis kelamin</option>
                       <option value="Laki-laki">Laki-laki</option>
                       <option value="Perempuan">Perempuan</option>
                     </select>
                   </Field>
-                  <Field label="Usia (tahun)" required>
+                  <Field name="usia" label="Usia (tahun)" required>
                     <input
+                      id="usia"
                       type="number"
                       name="usia"
-                      placeholder="18 – 38"
                       min={18}
                       max={38}
                       required
@@ -227,21 +229,23 @@ export default function DaftarPage() {
                   </Field>
                 </div>
 
-                <Field label="Alamat Lengkap" required>
+                <Field name="alamat" label="Alamat Lengkap" hint="Gunakan alamat sesuai KTP atau tempat tinggal saat ini." required>
                   <textarea
+                    id="alamat"
                     name="alamat"
                     rows={2}
-                    placeholder="Alamat domisili sesuai KTP / tempat tinggal saat ini"
+                    autoComplete="street-address"
+                    aria-describedby="alamat-hint"
                     required
                     className={inputCls}
                   />
                 </Field>
 
-                <Field label="Kota / Kabupaten Asal" required>
+                <Field name="kota" label="Kota atau Kabupaten Asal" required>
                   <input
+                    id="kota"
                     type="text"
                     name="kota"
-                    placeholder="Contoh: Palembang"
                     required
                     className={inputCls}
                   />
@@ -254,9 +258,9 @@ export default function DaftarPage() {
                   Pendidikan &amp; Lainnya
                 </h2>
 
-                <Field label="Pendidikan Terakhir" required>
-                  <select name="pendidikan" required className={selectCls}>
-                    <option value="">— Pilih —</option>
+                <Field name="pendidikan" label="Pendidikan Terakhir" required>
+                  <select id="pendidikan" name="pendidikan" required className={inputCls}>
+                    <option value="">Pilih pendidikan terakhir</option>
                     <option value="SMA/SMK">SMA / SMK</option>
                     <option value="D1/D2/D3">D1 / D2 / D3</option>
                     <option value="S1">S1</option>
@@ -264,11 +268,11 @@ export default function DaftarPage() {
                   </select>
                 </Field>
 
-                <Field label="Pesan / Pertanyaan Tambahan">
+                <Field name="pesan" label="Pesan atau Pertanyaan Tambahan (opsional)">
                   <textarea
+                    id="pesan"
                     name="pesan"
                     rows={4}
-                    placeholder="Ceritakan motivasi Anda atau tulis pertanyaan yang ingin disampaikan (opsional)"
                     className={inputCls}
                   />
                 </Field>
@@ -285,9 +289,6 @@ export default function DaftarPage() {
                 >
                   Atau daftar via WhatsApp
                 </a>
-                <p className="text-center text-xs text-brand-muted/70 font-medium">
-                  Data Anda aman dan tidak akan dibagikan kepada pihak ketiga.
-                </p>
               </div>
             </form>
           )}

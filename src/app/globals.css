@@ -18,6 +18,7 @@
 :root {
   --background: #ffffff;
   --foreground: #0e2354;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -36,7 +37,18 @@ a.btn:hover {
   transform: translateY(-2px);
 }
 
-a:focus-visible {
+:where(a, button, summary):focus-visible {
   outline: 3px solid var(--color-brand-yellow);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-brand-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-smooth {
+    scroll-behavior: auto;
+  }
+
+  a.btn:hover {
+    transform: none;
+  }
 }

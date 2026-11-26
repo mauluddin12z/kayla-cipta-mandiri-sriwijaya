@@ -29,7 +29,7 @@ export async function submitRegistration(
     return {
       status: 'error',
       message:
-        'Konfigurasi server belum lengkap. Silakan hubungi kami via WhatsApp.',
+        'Pendaftaran melalui formulir sedang tidak tersedia. Silakan hubungi kami melalui WhatsApp.',
     }
   }
 

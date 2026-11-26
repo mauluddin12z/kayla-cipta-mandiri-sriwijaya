@@ -9,93 +9,87 @@ export const SITE = {
   phone: "085121289388",
   phoneHref: "https://wa.me/6285121289388",
   email: "kaylaciptamandiri@gmail.com",
-  registrationPeriod: "November – Desember",
   copyrightYear: 2026,
 } as const;
 
 export const FEES = {
   total: "Rp12.500.000",
-  trainingHours: "",
   feeItems: [
     { label: "Sertifikasi", icon: "certificate" },
-    { label: "Buku Diklat", icon: "book" },
+    { label: "Buku diklat", icon: "book" },
     { label: "Seragam", icon: "shirt" },
-    { label: "Bahan Baku Praktek", icon: "tools" },
-    { label: "Field Trip", icon: "map" },
+    { label: "Bahan baku praktik", icon: "tools" },
+    { label: "Field trip", icon: "map" },
   ],
 } as const;
-
-export const ADVANTAGES = [
-  {
-    id: "bp3mi",
-    icon: "shield-check",
-    title: "Pengawasan BP3MI",
-    description:
-      "Kegiatan Lembaga Pelatihan Kerja berada di bawah pengawasan langsung BP3MI.",
-    variant: "default" as const,
-  },
-  {
-    id: "fasilitas",
-    icon: "building",
-    title: "Fasilitas Standar Industri",
-    description:
-      "Fasilitas lengkap dan berstandar dunia industri: Front Office, Housekeeping, Kitchen, Restaurant, dan Barista.",
-    variant: "default" as const,
-  },
-  {
-    id: "bnsp",
-    icon: "certificate",
-    title: "Sertifikasi BNSP",
-    description:
-      "Sertifikasi Profesi resmi dari Badan Nasional Sertifikasi Profesi (BNSP).",
-    variant: "highlight" as const,
-  },
-] as const;
 
 export const PROGRAMS = [
   {
     id: "front-office",
     icon: "person",
     title: "Front Office",
-    variant: "default" as const,
+    units: [
+      "Menyediakan layanan resepsionis untuk akomodasi.",
+      "Mengoperasikan sistem reservasi terkomputerisasi.",
+      "Memelihara catatan keuangan tamu.",
+      "Menerima dan meneruskan panggilan telepon dalam bahasa Inggris, Jepang, dan Korea.",
+    ],
   },
   {
     id: "housekeeping",
     icon: "housekeeping",
     title: "Housekeeping",
-    variant: "default" as const,
+    units: [
+      "Membersihkan dan menyiapkan kamar bagi tamu.",
+      "Membersihkan area publik, fasilitas, dan peralatan.",
+      "Mencuci linen dan pakaian tamu.",
+      "Menyediakan fasilitas untuk barang hilang dan ditemukan.",
+    ],
   },
   {
     id: "kitchen",
     icon: "kitchen",
     title: "Kitchen",
-    variant: "default" as const,
+    units: [
+      "Menerapkan teknik dasar memasak secara komersial.",
+      "Menerapkan prosedur keselamatan saat menangani bahan makanan.",
+      "Membersihkan dan merawat peralatan dapur.",
+      "Merencanakan, menyiapkan, dan menyajikan hidangan prasmanan.",
+    ],
   },
   {
     id: "fnb",
     icon: "restaurant",
     title: "Food and Beverage Service",
-    variant: "default" as const,
+    units: [
+      "Menerima pesanan makanan dan memberikan pelayanan di meja.",
+      "Menyiapkan dan menyajikan minuman nonalkohol.",
+      "Menyediakan layanan kamar.",
+      "Menangani dan menyelesaikan keluhan pelanggan.",
+    ],
   },
   {
     id: "barista",
     icon: "coffee",
     title: "Barista",
-    variant: "default" as const,
+    units: [
+      "Menyiapkan bahan baku dan perlengkapan kopi.",
+      "Menyiapkan dan memelihara peralatan kopi.",
+      "Membuat dan menyajikan minuman berbasis espresso.",
+      "Membuat dan menyajikan kopi dengan metode manual brew.",
+    ],
   },
   {
     id: "language",
     icon: "chat",
     title: "Basic English, Japanese, and Korean for Hospitality",
-    variant: "featured" as const,
   },
 ] as const;
 
 export type ProgramIconKey = (typeof PROGRAMS)[number]["icon"];
-export type AdvantageIconKey = (typeof ADVANTAGES)[number]["icon"];
 
 export const HEALTH_REQUIREMENTS = [
-  "Tidak buta warna, bertato, bertindik, dan narkoba",
+  "Tidak buta warna, tidak bertato, tidak bertindik, dan bebas narkoba",
   "Tidak memiliki mata minus/silinder tinggi",
 ] as const;
 
@@ -109,7 +103,7 @@ export const REQUIRED_DOCUMENTS = [
 export const GENERAL_REQUIREMENTS = [
   { label: "Jenis Kelamin", value: "Laki-laki / Perempuan", color: "navy" as const },
   { label: "Usia", value: "18 – 38 tahun", color: "blue" as const },
-  { label: "Pendidikan Minimal", value: "SMA/SMK Sederajat", color: "navy" as const },
+  { label: "Pendidikan Minimal", value: "SMA/SMK atau sederajat", color: "navy" as const },
 ] as const;
 
 export const HEIGHT_REQUIREMENTS = [
@@ -208,10 +202,8 @@ export const ACTIVITIES: readonly Activity[] = [
     mediaType: "image",
     image: "/activities/mou.jpeg",
     content: [
-      "Untuk memperkuat penyaluran lulusan dan meningkatkan mutu praktik kerja lapangan, LPK-LN Kayla Cipta Mandiri Sriwijaya resmi menandatangani Nota Kesepahaman (MoU) kemitraan strategis dengan manajemen Hotel Batiqa Palembang.",
-      "Kerja sama ini mencakup penyediaan tempat Praktik Kerja Lapangan (On-the-Job Training) bagi peserta didik, program dosen tamu (guest lecturer) dari praktisi hotel, serta peluang rekrutmen langsung bagi lulusan terbaik.",
-      "Manajemen Hotel Batiqa menyambut baik kolaborasi ini dan menyatakan siap membagikan standar operasional industri perhotelan yang sesungguhnya kepada para siswa.",
-      "Melalui kemitraan ini, peserta didik akan memperoleh pengalaman praktik langsung di lingkungan kerja profesional sebelum diberangkatkan ke Jepang maupun Korea Selatan.",
+      "LPK-LN Kayla Cipta Mandiri Sriwijaya dan manajemen Hotel Batiqa Palembang menandatangani nota kesepahaman (MoU) di bidang pendidikan dan pelatihan perhotelan.",
+      "Ruang lingkup MoU mencakup tempat praktik kerja lapangan bagi peserta didik, program dosen tamu dari praktisi hotel, dan peluang rekrutmen bagi lulusan terbaik.",
     ],
   },
 ];

@@ -2,18 +2,18 @@ import { SITE } from "@/lib/constants";
 
 export function CtaSection() {
   return (
-    <section aria-labelledby="cta-heading" className="bg-brand-yellow px-6 py-20">
+    <section aria-labelledby="cta-heading" className="bg-brand-yellow px-6 py-14 sm:py-20">
       <div className="max-w-295 mx-auto flex flex-wrap items-center justify-between gap-8">
-        <div className="flex-1 min-w-75 flex flex-col gap-3">
+        <div className="basis-md grow flex flex-col gap-3">
           <h2
             id="cta-heading"
             className="m-0 text-3xl sm:text-4xl lg:text-[44px] leading-tight font-extrabold tracking-tight text-brand-navy"
           >
-            Pendaftaran dibuka {SITE.registrationPeriod}
+            Pendaftaran Pelatihan Kerja
           </h2>
           <p className="m-0 text-lg leading-relaxed font-semibold text-brand-navy">
-            Hubungi kami untuk mendaftar dan menanyakan informasi pelatihan
-            kerja ke Jepang dan Korea.
+            Isi formulir pendaftaran atau hubungi kami melalui WhatsApp untuk
+            menanyakan informasi pelatihan.
           </p>
         </div>
 

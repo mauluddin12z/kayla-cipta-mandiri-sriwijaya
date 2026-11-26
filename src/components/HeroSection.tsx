@@ -14,13 +14,14 @@ const DESTINATIONS = [
 
 export function HeroSection() {
   return (
-    <section className="relative min-h-[92vh] flex items-end overflow-hidden bg-brand-navy">
+    <section className="relative flex items-end overflow-hidden bg-brand-navy">
       {/* ── Layer 1: Background photo ── */}
       <Image
         src="/hero/hero-bg.jpg"
         alt=""
         fill
-        priority
+        sizes="100vw"
+        preload
         className="object-cover object-center opacity-35 select-none"
         aria-hidden="true"
       />
@@ -48,12 +49,12 @@ export function HeroSection() {
       />
 
       {/* ── Layer 5: Main Content (Left Text + Right Image) ── */}
-      <div className="relative w-full max-w-295 mx-auto px-6 pt-16 pb-0 flex flex-col lg:flex-row items-end justify-between gap-8 min-h-[90vh]">
+      <div className="relative w-full max-w-295 mx-auto px-6 flex flex-col lg:flex-row items-end justify-between gap-8">
         {/* LEFT COLUMN */}
-        <div className="w-full lg:w-[54%] xl:w-[52%] flex flex-col gap-6 relative z-30 pb-16 lg:pb-24 pt-8">
+        <div className="w-full lg:w-[56%] xl:w-[54%] flex flex-col gap-6 relative z-30 py-12 sm:py-16 lg:py-20">
           {/* Main headline */}
           <h1
-            className="m-0 text-5xl sm:text-6xl lg:text-7xl font-black uppercase leading-[0.95] tracking-tight text-brand-yellow"
+            className="m-0 text-[clamp(2.25rem,8vw,3rem)] sm:text-6xl xl:text-7xl font-black uppercase leading-[0.95] tracking-tight text-brand-yellow"
             style={{ textShadow: "0 4px 24px rgba(14,35,84,0.5)" }}
           >
             Kuliah Singkat
@@ -62,62 +63,18 @@ export function HeroSection() {
             <span className="text-brand-yellow">Mendunia</span>
           </h1>
 
-          {/* Sub-question */}
+          {/* Introduction */}
           <p className="m-0 text-xl sm:text-2xl text-white/90 font-medium leading-snug max-w-115">
-            Ingin bekerja di{" "}
+            Persiapkan diri untuk berkarier di{" "}
             <span className="text-brand-yellow font-bold">hotel</span>,{" "}
             <span className="text-brand-yellow font-bold">restoran</span>, atau{" "}
-            <span className="text-brand-yellow font-bold">kapal pesiar</span>?
+            <span className="text-brand-yellow font-bold">kapal pesiar</span>.
           </p>
 
-          {/* Venue chips */}
-          <div className="flex flex-wrap gap-2.5">
-            {VENUE_CHIPS.map((chip) => (
-              <span
-                key={chip.label}
-                className="flex flex-col items-center w-24 aspect-square gap-2 bg-white/15 backdrop-blur-sm border border-white/30 text-white font-semibold text-xs rounded-lg p-2"
-              >
-                {chip.label}
-                <Image
-                  src={chip.image}
-                  alt={chip.label}
-                  className="w-full h-full object-contain"
-                  width={100}
-                  height={100}
-                />
-              </span>
-            ))}
-          </div>
-
-          {/* Description */}
-          <p className="m-0 text-white/75 text-base leading-relaxed max-w-115">
-            Persiapkan dirimu melalui pelatihan kerja yang tepat untuk meraih
-            peluang karier di dunia internasional.
-          </p>
-
-          {/* Destinations */}
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-brand-yellow font-bold text-sm uppercase tracking-wider">
-              ✈️ Peluang Karir International
-            </span>
-            <div className="flex gap-2.5">
-              {DESTINATIONS.map((dest) => (
-                <span
-                  key={dest.label}
-                  className="inline-flex items-center gap-1.5 bg-brand-yellow text-brand-navy font-extrabold text-sm px-4 py-1.5 rounded-lg shadow"
-                >
-                  <span>{dest.flag}</span>
-                  {dest.label}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* CTA buttons */}
-          <div className="flex flex-wrap gap-3.5 mt-2">
+          <div className="flex flex-wrap gap-3.5">
             <a
               href="/daftar"
-              className="inline-flex items-center justify-center bg-brand-yellow hover:bg-brand-yellow-hover text-brand-navy font-extrabold text-base px-8 py-4 rounded-full shadow-lg transition-colors"
+              className="inline-flex items-center justify-center bg-brand-yellow hover:bg-brand-yellow-hover text-brand-navy font-extrabold text-base px-6 py-3.5 rounded-full shadow-lg transition-colors"
             >
               Daftar Sekarang
             </a>
@@ -125,15 +82,53 @@ export function HeroSection() {
               href={SITE.phoneHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-white font-bold text-base px-7 py-3.5 rounded-full border-2 border-white transition-colors"
+              className="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-white font-bold text-base px-6 py-3 rounded-full border-2 border-white transition-colors"
             >
               Tanya via WhatsApp
             </a>
           </div>
+
+          {/* Venue chips */}
+          <div className="flex flex-wrap gap-2.5">
+            {VENUE_CHIPS.map((chip) => (
+              <span
+                key={chip.label}
+                className="flex flex-col items-center w-20 sm:w-24 gap-1 bg-white/15 backdrop-blur-sm border border-white/30 text-white font-semibold text-xs rounded-lg p-2"
+              >
+                {chip.label}
+                <Image
+                  src={chip.image}
+                  alt=""
+                  className="w-full aspect-square object-contain"
+                  width={100}
+                  height={100}
+                />
+              </span>
+            ))}
+          </div>
+
+          {/* Destinations */}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-brand-yellow font-bold text-sm uppercase tracking-wider">
+              Peluang Karier Internasional
+            </span>
+            <div className="flex gap-2.5">
+              {DESTINATIONS.map((dest) => (
+                <span
+                  key={dest.label}
+                  className="inline-flex items-center gap-1.5 bg-brand-yellow text-brand-navy font-extrabold text-sm px-4 py-1.5 rounded-lg shadow"
+                >
+                  <span aria-hidden="true">{dest.flag}</span>
+                  {dest.label}
+                </span>
+              ))}
+            </div>
+          </div>
+
         </div>
 
         {/* RIGHT COLUMN: aligned to right, flush bottom */}
-        <div className="w-full lg:w-[46%] xl:w-[48%] h-full hidden sm:flex justify-center lg:justify-end items-end self-end relative z-10">
+        <div className="w-full lg:w-[44%] xl:w-[46%] hidden lg:flex justify-end items-end self-end relative z-10">
           <div
             className="relative w-full max-w-105 sm:max-w-120 lg:max-w-132.5 aspect-[1/1.06]"
             style={{ mixBlendMode: "multiply" }}
@@ -142,9 +137,8 @@ export function HeroSection() {
               src="/hero/hero-people.png"
               alt="Profesional perhotelan"
               fill
-              priority
               className="object-contain select-none object-top"
-              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 480px, 530px"
+              sizes="(max-width: 1279px) 44vw, 530px"
             />
           </div>
         </div>

@@ -48,7 +48,7 @@ export function generateStaticParams() {
 // ---------------------------------------------------------------------------
 function KegiatanDetailSkeleton() {
   return (
-    <main className="flex-1 bg-brand-subtle py-10 sm:py-16 px-6">
+    <main id="konten-utama" tabIndex={-1} className="flex-1 bg-brand-subtle py-10 sm:py-16 px-6">
       <div className="max-w-4xl mx-auto flex flex-col gap-8 animate-pulse">
         <div className="h-5 w-48 bg-brand-border/60 rounded-md" />
         <div className="bg-white rounded-[28px] p-6 sm:p-10 border border-brand-border flex flex-col gap-6">
@@ -96,7 +96,7 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
   const otherActivities = ACTIVITIES.filter((item) => item.slug !== slug);
 
   return (
-    <main className="flex-1 bg-brand-subtle py-10 sm:py-16 px-6">
+    <main id="konten-utama" tabIndex={-1} className="flex-1 bg-brand-subtle py-10 sm:py-16 px-6">
       <article className="max-w-4xl mx-auto flex flex-col gap-8">
         {/* Breadcrumb Navigation */}
         <nav
@@ -167,7 +167,7 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
                 src={activity.image}
                 alt={activity.title}
                 fill
-                priority
+                preload
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 896px"
               />
@@ -189,13 +189,9 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
               <span className="text-xs font-extrabold uppercase tracking-wider text-brand-yellow">
                 Bergabung Bersama Kami
               </span>
-              <h3 className="m-0 text-xl font-extrabold leading-snug">
-                Wujudkan Karier Perhotelan ke Jepang &amp; Korea
-              </h3>
-              <p className="m-0 text-sm text-white/80 font-normal">
-                Pendaftaran peserta didik baru dibuka untuk periode{" "}
-                {SITE.registrationPeriod}.
-              </p>
+              <h2 className="m-0 text-xl font-extrabold leading-snug">
+                Pendaftaran Pelatihan Kerja
+              </h2>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <Link
