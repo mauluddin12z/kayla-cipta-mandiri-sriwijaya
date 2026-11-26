@@ -14,7 +14,7 @@ const DESTINATIONS = [
 
 export function HeroSection() {
   return (
-    <section className="relative flex items-end overflow-hidden bg-brand-navy">
+    <section className="relative flex min-h-svh overflow-hidden bg-brand-navy">
       {/* ── Layer 1: Background photo ── */}
       <Image
         src="/hero/hero-bg.jpg"
@@ -38,7 +38,7 @@ export function HeroSection() {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto flex w-full max-w-295 flex-col items-end justify-between gap-8 px-5 sm:px-6 lg:flex-row">
+      <div className="relative mx-auto flex w-full max-w-295 flex-col justify-center gap-8 px-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
         {/* LEFT COLUMN */}
         <div className="relative z-30 flex w-full flex-col gap-4 py-7 sm:gap-6 sm:py-12 lg:w-[56%] lg:py-16 xl:w-[54%]">
           {/* Main headline */}
@@ -115,7 +115,7 @@ export function HeroSection() {
         </div>
 
         {/* RIGHT COLUMN: aligned to right, flush bottom */}
-        <div className="w-full lg:w-[44%] xl:w-[46%] hidden lg:flex justify-end items-end self-end relative z-10">
+        <div className="relative z-10 hidden items-end justify-end self-stretch lg:flex lg:w-[44%] xl:w-[46%]">
           <div className="relative aspect-[6/5] w-full max-w-132.5">
             <Image
               src="/hero/hero-people.png"
