@@ -4,6 +4,7 @@ export { TentangKamiSection } from "./TentangKamiSection";
 export { BiayaSection } from "./BiayaSection";
 export { ProgramsSection } from "./ProgramsSection";
 export { ActivitiesSection } from "./ActivitiesSection";
+export { SocialMediaSection } from "./SocialMediaSection";
 export { VideoEmbed } from "./VideoEmbed";
 export { TikTokEmbed } from "./TikTokEmbed";
 export { RequirementsSection } from "./RequirementsSection";

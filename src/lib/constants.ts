@@ -24,6 +24,19 @@ export const FEES = {
   ],
 } as const;
 
+export const SOCIAL_LINKS = [
+  {
+    label: "TikTok",
+    handle: "@kayla.hotel.acade",
+    href: "https://www.tiktok.com/@kayla.hotel.acade",
+  },
+  {
+    label: "Instagram",
+    handle: "@kaylahotelacademy",
+    href: "https://www.instagram.com/kaylahotelacademy/",
+  },
+] as const;
+
 export const HEALTH_REQUIREMENTS = [
   "Tidak buta warna, tidak bertato, tidak bertindik, dan bebas narkoba",
   "Tidak memiliki mata minus/silinder tinggi",

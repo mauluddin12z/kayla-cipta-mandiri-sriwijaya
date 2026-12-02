@@ -6,6 +6,7 @@ import {
   BiayaSection,
   ProgramsSection,
   ActivitiesSection,
+  SocialMediaSection,
   RequirementsSection,
   CtaSection,
   SiteFooter,
@@ -41,6 +42,7 @@ export default function HomePage() {
         <ProgramsSection />
         <BiayaSection />
         <ActivitiesSection />
+        <SocialMediaSection />
         <RequirementsSection />
         <CtaSection />
       </main>
