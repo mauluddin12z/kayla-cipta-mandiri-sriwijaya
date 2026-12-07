@@ -128,10 +128,12 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
             <span className="bg-brand-navy text-brand-yellow font-extrabold text-xs px-4 py-1.5 rounded-full uppercase tracking-wider shadow-sm">
               {activity.category}
             </span>
-            <div className="flex items-center gap-2 text-xs font-bold text-brand-blue">
-              <CalendarIcon className="w-4 h-4" />
-              <span>{activity.date}</span>
-            </div>
+            {activity.date && (
+              <div className="flex items-center gap-2 text-xs font-bold text-brand-blue">
+                <CalendarIcon aria-hidden="true" className="w-4 h-4" />
+                <span>{activity.date}</span>
+              </div>
+            )}
           </div>
 
           <h1 className="m-0 text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight tracking-tight text-brand-navy">
@@ -165,9 +167,10 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
             <div className="relative w-full aspect-16/10 sm:aspect-video rounded-2xl overflow-hidden shadow-md bg-brand-subtle">
               <Image
                 src={activity.image}
-                alt={activity.title}
+                alt={activity.imageAlt ?? activity.title}
                 fill
                 preload
+                style={{ objectPosition: activity.imagePosition }}
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 896px"
               />
@@ -182,6 +185,36 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
               </p>
             ))}
           </div>
+
+          {activity.gallery?.length ? (
+            <section aria-labelledby="activity-gallery-heading" className="flex flex-col gap-4">
+              <h2 id="activity-gallery-heading" className="text-xl font-extrabold">
+                Galeri kegiatan
+              </h2>
+              <div
+                className={`grid grid-cols-1 gap-4 ${
+                  activity.gallery.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
+                }`}
+              >
+                {activity.gallery.map((photo) => (
+                  <Image
+                    key={photo.src}
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={photo.width}
+                    height={photo.height}
+                    style={{ objectPosition: photo.objectPosition }}
+                    sizes={
+                      activity.gallery?.length === 2
+                        ? "(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 400px"
+                        : "(max-width: 639px) 100vw, (max-width: 1023px) 33vw, 250px"
+                    }
+                    className="aspect-3/4 h-auto w-full rounded-2xl object-cover shadow-sm"
+                  />
+                ))}
+              </div>
+            </section>
+          ) : null}
 
           {/* CTA Box Inside Article */}
           <div className="mt-6 bg-brand-blue rounded-2xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
@@ -248,6 +281,7 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
                       src={otherThumbnail}
                       alt={item.title}
                       fill
+                      style={{ objectPosition: item.imagePosition }}
                       className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
                       sizes="(max-width: 768px) 100vw, 50vw"
                     />
@@ -260,10 +294,12 @@ async function KegiatanDetailContent({ params }: Readonly<PageProps>) {
 
                 <div className="p-5 flex flex-col justify-between flex-1 gap-3">
                   <div className="flex flex-col gap-2">
-                    <div className="flex items-center gap-2 text-xs font-bold text-brand-blue">
-                      <CalendarIcon className="w-3.5 h-3.5" />
-                      <span>{item.date}</span>
-                    </div>
+                    {item.date && (
+                      <div className="flex items-center gap-2 text-xs font-bold text-brand-blue">
+                        <CalendarIcon aria-hidden="true" className="w-3.5 h-3.5" />
+                        <span>{item.date}</span>
+                      </div>
+                    )}
                     <h3 className="m-0 text-base font-extrabold leading-snug text-brand-navy group-hover:text-brand-blue transition-colors line-clamp-2">
                       <Link
                         href={`/kegiatan/${item.slug}`}
