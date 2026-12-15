@@ -67,8 +67,8 @@ export function BiayaSection() {
           </h2>
 
           <p className="m-0 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
-            Investasi pendidikan vokasi perhotelan yang terarah selama 12
-            bulan—menggabungkan penguasaan keterampilan praktik di kampus dengan
+            Investasi pendidikan vokasi perhotelan yang terarah selama 12 bulan,
+            menggabungkan penguasaan keterampilan praktik di kampus dengan
             pengalaman magang industri di luar negeri.
           </p>
         </div>
