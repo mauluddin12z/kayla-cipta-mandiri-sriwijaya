@@ -5,6 +5,7 @@ import {
   REQUIRED_DOCUMENTS,
 } from "@/lib/constants";
 import { CheckmarkIcon } from "@/components/icons";
+import { JAPAN_DOCUMENTS, JAPAN_REQUIREMENTS } from "./JapanInternshipSection";
 
 export function RequirementsSection() {
   return (
@@ -99,6 +100,27 @@ export function RequirementsSection() {
                 {label}
               </span>
             ))}
+          </div>
+        </div>
+
+        <div className="grid gap-5 lg:grid-cols-2">
+          <div className="rounded-[22px] bg-brand-navy p-5 text-white shadow-sm sm:p-8">
+            <h3 className="text-xl font-extrabold sm:text-2xl">Persyaratan magang Jepang</h3>
+            <ul className="mt-5 space-y-4">
+              {JAPAN_REQUIREMENTS.map((item) => (
+                <li key={item} className="flex gap-3 text-sm leading-relaxed text-brand-subtle sm:text-base">
+                  <CheckmarkIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-yellow" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-[22px] bg-white p-5 shadow-sm sm:p-8">
+            <h3 className="text-xl font-extrabold sm:text-2xl">Persyaratan dokumen administrasi</h3>
+            <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">Calon peserta juga perlu untuk mempersiapkan adanya sejumlah dokumen administrasi, seperti:</p>
+            <ul className="mt-5 list-disc space-y-3 pl-5 text-sm leading-relaxed text-brand-navy sm:text-base">
+              {JAPAN_DOCUMENTS.map((item) => <li key={item}>{item}</li>)}
+            </ul>
           </div>
         </div>
       </div>

@@ -1,5 +1,3 @@
-import { CheckmarkIcon } from "@/components/icons";
-
 const selectionStages = [
   "Seleksi administrasi: Pemeriksaan kelengkapan dan keabsahan dokumen.",
   "Tes matematika dasar: Mengukur kemampuan berhitung dan ketelitian.",
@@ -10,7 +8,7 @@ const selectionStages = [
   "Pelatihan bahasa Jepang: Mempersiapkan kemampuan komunikasi sebelum keberangkatan.",
 ] as const;
 
-const requirements = [
+export const JAPAN_REQUIREMENTS = [
   "Laki-laki untuk jalur rekrutmen reguler yang tercantum pada ketentuan tersebut.",
   "Pendidikan minimal SMA, SMK, atau sederajat.",
   "Usia 18–26 tahun untuk lulusan SMK teknis.",
@@ -18,7 +16,7 @@ const requirements = [
   "Memenuhi persyaratan kesehatan dan kondisi fisik.",
 ] as const;
 
-const documents = [
+export const JAPAN_DOCUMENTS = [
   "Kartu Tanda Penduduk (KTP).",
   "Kartu Keluarga (KK).",
   "Akta kelahiran.",
@@ -72,28 +70,6 @@ export function JapanInternshipSection() {
             </ol>
           </article>
 
-          <article className="rounded-[24px] bg-brand-navy p-5 text-white shadow-sm sm:p-8">
-            <h3 className="text-xl font-extrabold sm:text-2xl">Persyaratan peserta</h3>
-            <ul className="mt-5 space-y-4">
-              {requirements.map((item) => (
-                <li key={item} className="flex gap-3 text-sm leading-relaxed text-brand-subtle sm:text-base">
-                  <CheckmarkIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-brand-yellow" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </article>
-        </div>
-
-        <div className="grid gap-5 lg:grid-cols-2">
-          <article className="rounded-[24px] bg-white p-5 shadow-sm sm:p-8">
-            <h3 className="text-xl font-extrabold text-brand-navy sm:text-2xl">Persyaratan dokumen administrasi</h3>
-            <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">Calon peserta juga perlu untuk mempersiapkan adanya sejumlah dokumen administrasi, seperti:</p>
-            <ul className="mt-5 list-disc space-y-3 pl-5 text-sm leading-relaxed text-brand-navy sm:text-base">
-              {documents.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </article>
-
           <article className="rounded-[24px] border-2 border-brand-border bg-white p-5 shadow-sm sm:p-8">
             <h3 className="text-xl font-extrabold text-brand-navy sm:text-2xl">Tips mempersiapkan diri</h3>
             <p className="mt-3 text-sm leading-relaxed text-brand-muted sm:text-base">Agar memiliki peluang lebih besar untuk lolos seleksi, calon peserta sebaiknya sudah melakukan adanya persiapan sejak dini.</p>
@@ -106,6 +82,7 @@ export function JapanInternshipSection() {
             </ul>
           </article>
         </div>
+
       </div>
     </section>
   );
