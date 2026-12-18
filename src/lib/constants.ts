@@ -9,7 +9,7 @@ export const SITE = {
   phone: "085121289388",
   phoneHref: "https://wa.me/6285121289388",
   email: "kaylaciptamandiri@gmail.com",
-  registrationPeriod: "Desember - Januari",
+  registrationPeriod: "Januari - Februari",
   copyrightYear: 2026,
 } as const;
 
@@ -371,4 +371,5 @@ export const NAV_LINKS = [
   { href: "/#biaya", label: "Biaya" },
   { href: "/#kegiatan", label: "Kegiatan" },
   { href: "/#persyaratan", label: "Persyaratan" },
+  { href: "/#magang-jepang", label: "Persiapan Magang Jepang" },
 ] as const;

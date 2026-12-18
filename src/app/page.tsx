@@ -8,6 +8,7 @@ import {
   ActivitiesSection,
   SocialMediaSection,
   RequirementsSection,
+  JapanInternshipSection,
   CtaSection,
   SiteFooter,
 } from "@/components";
@@ -44,6 +45,7 @@ export default function HomePage() {
         <ActivitiesSection />
         <SocialMediaSection />
         <RequirementsSection />
+        <JapanInternshipSection />
         <CtaSection />
       </main>
 

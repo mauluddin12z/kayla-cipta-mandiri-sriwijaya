@@ -8,5 +8,6 @@ export { SocialMediaSection } from "./SocialMediaSection";
 export { VideoEmbed } from "./VideoEmbed";
 export { TikTokEmbed } from "./TikTokEmbed";
 export { RequirementsSection } from "./RequirementsSection";
+export { JapanInternshipSection } from "./JapanInternshipSection";
 export { CtaSection } from "./CtaSection";
 export { SiteFooter } from "./SiteFooter";
